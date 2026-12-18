@@ -202,9 +202,6 @@
           <button onclick="navigateView('polyglot-map')" id="nav-polyglot-map" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
             <span>🛂</span> <span>Pasaporte & Asistencia</span>
           </button>
-          <button onclick="navigateView('progress')" id="nav-progress" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-            <span>📊</span> <span>Mapa de Turbulencias</span>
-          </button>
           <button onclick="navigateView('evaluations')" id="nav-evaluations" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
             <span>📝</span> <span>Examen Final (Activo)</span>
           </button>
@@ -779,113 +776,6 @@
             <div id="stampsGridPT" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
             <div id="stampsGridEN" class="hidden"></div>
             <span id="countBadgeEN" class="hidden"></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           VISTA 5: MAPA DE TURBULENCIAS (EN CERO + EXPLICACIÓN 18 DE DICIEMBRE)
-           ===================================================================== -->
-      <section id="view-progress" class="hidden space-y-6">
-        <div class="rounded-2xl border-2 border-orange-400/50 overflow-hidden bg-[var(--card)] shadow-lg">
-          <div class="bg-gradient-to-r from-orange-500 to-red-600 text-white p-5 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-xl font-black flex items-center gap-2">⚠️ Mapa de Turbulencias por Competencia</h2>
-              <p class="text-xs sm:text-sm text-white/90 mt-0.5">
-                Los indicadores se encuentran en <strong>0%</strong> porque aún no se ha rendido la evaluación oficial del <strong>18 de diciembre</strong>.
-              </p>
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-black bg-slate-950/80 text-amber-300 border border-amber-400/40">
-              📅 Evaluación Oficial: 18 de Diciembre
-            </span>
-          </div>
-
-          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Competencias en 0% -->
-            <div class="lg:col-span-7 space-y-5">
-              <!-- Modalidad Portugués: 4 competencias -->
-              <div class="p-4 rounded-2xl bg-[var(--background)] border border-emerald-500/30 space-y-3.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-black uppercase tracking-wider text-emerald-400">🇧🇷 Bootcamp de Português do Zero (4 Competencias)</span>
-                  <span class="text-xs text-[var(--muted-foreground)]">El oral tiene mayor peso ⭐</span>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-xs font-bold mb-1">
-                    <span>💬 1. Expresión Oral — Speaking (Mayor Peso ⭐)</span>
-                    <span class="text-[var(--muted-foreground)]">0% (Pendiente 18 Dic)</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden border border-[var(--border)]">
-                    <div class="h-full bg-emerald-500" style="width: 0%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-xs font-bold mb-1">
-                    <span>👂 2. Comprensión Auditiva (Listening)</span>
-                    <span class="text-[var(--muted-foreground)]">0% (Pendiente 18 Dic)</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden border border-[var(--border)]">
-                    <div class="h-full bg-cyan-500" style="width: 0%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-xs font-bold mb-1">
-                    <span>📖 3. Comprensión de Lectura (Reading)</span>
-                    <span class="text-[var(--muted-foreground)]">0% (Pendiente 18 Dic)</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden border border-[var(--border)]">
-                    <div class="h-full bg-amber-500" style="width: 0%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-xs font-bold mb-1">
-                    <span>✍️ 4. Expresión Escrita (Writing)</span>
-                    <span class="text-[var(--muted-foreground)]">0% (Pendiente 18 Dic)</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden border border-[var(--border)]">
-                    <div class="h-full bg-purple-500" style="width: 0%"></div>
-                  </div>
-                </div>
-              </div>
-
-
-            </div>
-
-            <!-- Tarjeta derecha: Formulario Activo del 18 de diciembre -->
-            <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between border-2 border-emerald-500/50">
-              <div class="space-y-3">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                  ✅ EXAMEN FINAL ACTIVO
-                </span>
-                <h3 class="text-xl font-black text-white">
-                  Formulario Oficial de Examen Final — 18 de Diciembre
-                </h3>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                  El formulario oficial de evaluación final ya se encuentra <strong>habilitado</strong> para todos los estudiantes del Bootcamp de Português do Zero:
-                </p>
-                <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
-                  <li><strong>Portugués:</strong> Se evaluarán las 4 competencias (<em>Comprensión Auditiva, Lectura, Oral y Escrito</em>), donde la competencia <strong>Oral tendrá mayor peso</strong>.</li>
-                </ul>
-              </div>
-
-              <div class="pt-5 mt-5 border-t border-white/10 space-y-2">
-                <a
-                  href="https://forms.gle/qQBoqxgFYbPHWaNv6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg transition"
-                >
-                  <span>📝 Ir al Formulario Oficial de Examen Final</span>
-                  <span>↗</span>
-                </a>
-                <p class="text-center text-xs text-emerald-300 font-semibold">
-                  ✅ Disponible ahora — ¡Mucho éxito en tu examen!
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -2119,7 +2009,7 @@
           if (navPanelistBtn) navPanelistBtn.classList.remove('hidden');
 
           // Las panelistas ven TODO
-          ['nav-polyglot-map', 'nav-progress', 'nav-evaluations', 'nav-certification'].forEach(id => {
+          ['nav-polyglot-map', 'nav-evaluations', 'nav-certification'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.remove('hidden');
           });
@@ -2140,7 +2030,7 @@
           if (navPanelistBtn) navPanelistBtn.classList.add('hidden');
 
           // Ocultar vistas de estudiante para docentes
-          ['nav-polyglot-map', 'nav-progress', 'nav-evaluations', 'nav-certification'].forEach(id => {
+          ['nav-polyglot-map', 'nav-evaluations', 'nav-certification'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.add('hidden');
           });
@@ -2160,7 +2050,7 @@
 
           if (navPanelistBtn) navPanelistBtn.classList.add('hidden');
 
-          ['nav-polyglot-map', 'nav-progress', 'nav-evaluations', 'nav-certification'].forEach(id => {
+          ['nav-polyglot-map', 'nav-evaluations', 'nav-certification'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.remove('hidden');
           });
@@ -2181,7 +2071,7 @@
 
     function navigateView(viewId) {
       if (appState.currentUser && appState.currentUser.role === 'teacher') {
-        if (['polyglot-map', 'progress', 'evaluations', 'certification', 'panelist'].includes(viewId)) {
+        if (['polyglot-map', 'evaluations', 'certification', 'panelist'].includes(viewId)) {
           viewId = 'dashboard';
         }
       }
@@ -2189,7 +2079,7 @@
         viewId = 'dashboard';
       }
 
-      const allViews = ['dashboard', 'panelist', 'modules', 'class', 'polyglot-map', 'progress', 'evaluations', 'certification'];
+      const allViews = ['dashboard', 'panelist', 'modules', 'class', 'polyglot-map', 'evaluations', 'certification'];
       allViews.forEach(v => {
         const sec = document.getElementById('view-' + v);
         const btn = document.getElementById('nav-' + v);
