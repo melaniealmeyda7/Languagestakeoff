@@ -202,9 +202,14 @@
           <button onclick="navigateView('polyglot-map')" id="nav-polyglot-map" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
             <span>🛂</span> <span>Pasaporte & Asistencia</span>
           </button>
-          <button onclick="navigateView('evaluations')" id="nav-evaluations" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-            <span>📝</span> <span>Examen Final (Activo)</span>
-          </button>
+          <a href="https://forms.gle/qQBoqxgFYbPHWaNv6" target="_blank" rel="noopener noreferrer" id="nav-evaluations" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400/20 border border-amber-400/40 text-amber-200 hover:bg-amber-400/30 hover:text-white whitespace-nowrap cursor-pointer transition">
+            <span class="flex items-center gap-3">
+              <span>📝</span> <span>Examen Final</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-slate-950">
+              ABRIR ↗
+            </span>
+          </a>
           <button onclick="navigateView('certification')" id="nav-certification" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
             <span class="flex items-center gap-3">
               <span>🎓</span> <span>Certificación</span>
@@ -2079,7 +2084,7 @@
         viewId = 'dashboard';
       }
 
-      const allViews = ['dashboard', 'panelist', 'modules', 'class', 'polyglot-map', 'evaluations', 'certification'];
+      const allViews = ['dashboard', 'panelist', 'modules', 'class', 'polyglot-map', 'certification'];
       allViews.forEach(v => {
         const sec = document.getElementById('view-' + v);
         const btn = document.getElementById('nav-' + v);
