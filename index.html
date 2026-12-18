@@ -182,34 +182,9 @@
         </div>
 
         <nav class="p-3 space-y-1.5 flex lg:flex-col overflow-x-auto">
-          <button onclick="navigateView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-md whitespace-nowrap cursor-pointer">
-            <span>🏠</span> <span id="navLabelDashboard">Inicio & Clase Virtual</span>
+          <button onclick="navigateView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md whitespace-nowrap cursor-pointer">
+            <span>🏠</span> <span id="navLabelDashboard">Mi Clase</span>
           </button>
-          <button onclick="navigateView('panelist')" id="nav-panelist" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 text-white shadow-lg whitespace-nowrap cursor-pointer hidden">
-            <span class="flex items-center gap-2.5">
-              <span>🎙️</span> <span>Panelista & Copanelista</span>
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white border border-white/30">
-              PREGUNTAS
-            </span>
-          </button>
-          <button onclick="navigateView('modules')" id="nav-modules" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-            <span>📚</span> <span id="navLabelModules">Mi Material (8 Semanas)</span>
-          </button>
-          <button onclick="navigateView('class')" id="nav-class" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-            <span>📹</span> <span id="navLabelClass">Entrar a mis Clases</span>
-          </button>
-          <button onclick="navigateView('polyglot-map')" id="nav-polyglot-map" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-            <span>🛂</span> <span>Pasaporte & Asistencia</span>
-          </button>
-          <a href="https://forms.gle/qQBoqxgFYbPHWaNv6" target="_blank" rel="noopener noreferrer" id="nav-evaluations" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400/20 border border-amber-400/40 text-amber-200 hover:bg-amber-400/30 hover:text-white whitespace-nowrap cursor-pointer transition">
-            <span class="flex items-center gap-3">
-              <span>📝</span> <span>Examen Final</span>
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-slate-950">
-              ABRIR ↗
-            </span>
-          </a>
           <button onclick="navigateView('certification')" id="nav-certification" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer">
             <span class="flex items-center gap-3">
               <span>🎓</span> <span>Certificación</span>
@@ -2004,20 +1979,10 @@
           roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-black bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 text-white shadow-md';
           document.getElementById('heroTravelerBadge').textContent = `PANELISTA OFICIAL: ${u.displayName.toUpperCase()}`;
           document.getElementById('heroSubtitleText').innerHTML = `Acceso especial de panelista: visualización completa del portal, control de momentos 1 y 2 de grabación, y banco de preguntas dinamizadoras para la clase en vivo.`;
-          document.getElementById('navLabelDashboard').textContent = 'Inicio & Clases en Vivo';
-          document.getElementById('navLabelModules').textContent = 'Material de Clase (8 Semanas)';
-          document.getElementById('navLabelClass').textContent = 'Salas de Conferencia (Meet)';
+          document.getElementById('navLabelDashboard').textContent = 'Mi Clase';
           document.getElementById('modulesSectionTitle').textContent = '📚 PORTUGUÊS DO ZERO — Material de Estudio (8 Semanas • 32 Horas)';
           document.getElementById('modulesSectionSubtitle').textContent = 'Materiales oficiales en PDF divididos en 2 sesiones por semana.';
 
-          // Mostrar botón de panelista en el menú
-          if (navPanelistBtn) navPanelistBtn.classList.remove('hidden');
-
-          // Las panelistas ven TODO
-          ['nav-polyglot-map', 'nav-evaluations', 'nav-certification'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.remove('hidden');
-          });
           document.getElementById('studentStatsGrid').classList.remove('hidden');
           document.getElementById('studentAnnouncementsGrid').classList.remove('hidden');
           renderPanelistView();
@@ -2025,20 +1990,11 @@
           roleBadge.textContent = '👨‍🏫 Docente Oficial • Portugués';
           roleBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950';
           document.getElementById('heroTravelerBadge').textContent = `DOCENTE OFICIAL: ${u.displayName.toUpperCase()}`;
-          document.getElementById('heroSubtitleText').innerHTML = `Panel exclusivo docente: accede directamente a tus <strong>enlaces de grabación en Google Meet</strong> y al <strong>temario de 8 semanas</strong>.`;
-          document.getElementById('navLabelDashboard').textContent = 'Mi Clase & Temario';
-          document.getElementById('navLabelModules').textContent = 'Mi Temario (8 Semanas)';
-          document.getElementById('navLabelClass').textContent = 'Mis Salas de Clase';
+          document.getElementById('heroSubtitleText').innerHTML = `Panel exclusivo docente: accede directamente a tus <strong>enlaces de grabación en Google Meet</strong> y al <strong>examen final</strong>.`;
+          document.getElementById('navLabelDashboard').textContent = 'Mi Clase';
           document.getElementById('modulesSectionTitle').textContent = `📚 Temario Oficial Docente — Português do Zero (8 Semanas)`;
           document.getElementById('modulesSectionSubtitle').textContent = 'Temario estructurado de tus 8 semanas (32 horas en vivo) y acceso a ambas salas de grabación.';
 
-          if (navPanelistBtn) navPanelistBtn.classList.add('hidden');
-
-          // Ocultar vistas de estudiante para docentes
-          ['nav-polyglot-map', 'nav-evaluations', 'nav-certification'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-          });
           document.getElementById('studentStatsGrid').classList.add('hidden');
           document.getElementById('studentAnnouncementsGrid').classList.add('hidden');
         } else {
@@ -2046,19 +2002,11 @@
           roleBadge.textContent = '✈️ 8 Semanas (32h)';
           roleBadge.className = 'px-2 py-0.5 rounded-full text-xs font-bold bg-cyan-500 text-white';
           document.getElementById('heroTravelerBadge').textContent = `PASAJERO: ${u.displayName.toUpperCase()}`;
-          document.getElementById('heroSubtitleText').innerHTML = `Elige tu ruta de vuelo para hoy: ingresa directamente a tu <strong>clase virtual en vivo</strong> o explora las 8 semanas de tu programa intensivo.`;
-          document.getElementById('navLabelDashboard').textContent = 'Inicio & Clase Virtual';
-          document.getElementById('navLabelModules').textContent = 'Mi Material (8 Semanas)';
-          document.getElementById('navLabelClass').textContent = 'Entrar a mis Clases';
+          document.getElementById('heroSubtitleText').innerHTML = `Elige tu ruta de vuelo para hoy: ingresa directamente a tu <strong>clase virtual en vivo</strong> o rinde tu <strong>examen final</strong>.`;
+          document.getElementById('navLabelDashboard').textContent = 'Mi Clase';
           document.getElementById('modulesSectionTitle').textContent = '📚 PORTUGUÊS DO ZERO — Mi Material de Clase (8 Semanas • 32 Horas)';
           document.getElementById('modulesSectionSubtitle').textContent = 'Marca cada semana conforme avances en tus sesiones. Tu progreso se guarda automáticamente en tu cuenta.';
 
-          if (navPanelistBtn) navPanelistBtn.classList.add('hidden');
-
-          ['nav-polyglot-map', 'nav-evaluations', 'nav-certification'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.remove('hidden');
-          });
           document.getElementById('studentStatsGrid').classList.remove('hidden');
           document.getElementById('studentAnnouncementsGrid').classList.remove('hidden');
         }
@@ -2075,11 +2023,6 @@
     }
 
     function navigateView(viewId) {
-      if (appState.currentUser && appState.currentUser.role === 'teacher') {
-        if (['polyglot-map', 'evaluations', 'certification', 'panelist'].includes(viewId)) {
-          viewId = 'dashboard';
-        }
-      }
       if (appState.currentUser && appState.currentUser.role !== 'panelist' && !appState.currentUser.canViewAll && viewId === 'panelist') {
         viewId = 'dashboard';
       }
@@ -2088,21 +2031,16 @@
       allViews.forEach(v => {
         const sec = document.getElementById('view-' + v);
         const btn = document.getElementById('nav-' + v);
-        if (!sec || !btn) return;
-
-        if (v === viewId) {
-          sec.classList.remove('hidden');
-          if (v === 'panelist') {
-            btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 text-white shadow-xl whitespace-nowrap cursor-pointer';
+        if (sec) {
+          if (v === viewId) sec.classList.remove('hidden');
+          else sec.classList.add('hidden');
+        }
+        if (btn) {
+          const layout = v === 'certification' ? 'justify-between' : 'gap-3';
+          if (v === viewId) {
+            btn.className = `nav-btn w-full flex items-center ${layout} px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md whitespace-nowrap cursor-pointer`;
           } else {
-            btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md whitespace-nowrap cursor-pointer';
-          }
-        } else {
-          sec.classList.add('hidden');
-          if (v === 'panelist') {
-            btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer';
-          } else {
-            btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer';
+            btn.className = `nav-btn w-full flex items-center ${layout} px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white/85 hover:bg-white/10 whitespace-nowrap cursor-pointer`;
           }
         }
       });
